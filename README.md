@@ -82,6 +82,7 @@ unitable是来源unitable的transformer模型，精度最高，暂仅支持pytor
     img_path = "https://raw.githubusercontent.com/RapidAI/RapidTable/refs/heads/main/tests/test_files/table.jpg"
 
     ori_ocr_res = ocr_engine(img_path)
+    # 外层列表的每一项对应一张图像，单图也需要保留外层列表。
     ocr_results = [(ori_ocr_res.boxes, ori_ocr_res.txts, ori_ocr_res.scores)]
 
     results = table_engine(img_path, ocr_results=ocr_results)

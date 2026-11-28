@@ -87,9 +87,14 @@ class RapidTable:
                     f"Type Error: Expected input of type [{type_names}], but received type {actual_type}."
                 )
 
-        results = RapidTableOutput()
-
         total_nums = len(img_contents)
+        if self.cfg.use_ocr and ocr_results is not None and len(ocr_results) != total_nums:
+            raise ValueError(
+                f"ocr_results requires one (boxes, texts, scores) entry per image. "
+                f"Got {len(ocr_results)} entries for {total_nums} images."
+            )
+
+        results = RapidTableOutput()
         for start_i in tqdm(range(0, total_nums, batch_size), desc="BatchRec"):
             end_i = min(total_nums, start_i + batch_size)
 
